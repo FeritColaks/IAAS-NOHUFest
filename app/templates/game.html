@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ game.name }} - {{ event_title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="game-page" data-game-code="{{ game.code }}">
+    <main class="container single-column">
+        <section class="card">
+            <h1>{{ game.code }} - {{ game.name }}</h1>
+            <p>{{ game.description }}</p>
+            <p class="muted">Oyun bitince skor otomatik kaydedilir. Oyun haklari oyun turune gore degisir.</p>
+            <div class="game-hud">
+                <div class="score-box">
+                    <span>Maksimum skor:</span>
+                    <strong id="max-score">{{ game.max_score }}</strong>
+                </div>
+                <div class="score-box">
+                    <span>Anlik skor:</span>
+                    <strong id="current-score">0</strong>
+                </div>
+                <div class="score-box">
+                    <span>Kalan sure:</span>
+                    <strong id="time-left">0</strong>
+                </div>
+            </div>
+            <button id="start-game" class="button">Oyunu Baslat</button>
+            <div id="game-stage" class="game-stage"></div>
+            <p id="game-message" class="muted"></p>
+        </section>
+    </main>
+    <script>
+        window.GAME_CODE = "{{ game.code }}";
+        window.GAME_NAME = "{{ game.name }}";
+        window.GAME_MAX_SCORE = {{ game.max_score }};
+    </script>
+    <script src="/static/js/game.js"></script>
+</body>
+</html>

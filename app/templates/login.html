@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giris - {{ event_title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <main class="container single-column">
+        <section class="card">
+            <h1>Hizli Giris</h1>
+            <p>Kullanici adini ve ogrenci numarasi veya e-posta bilgisini gir.</p>
+            <form id="login-form" class="form-grid">
+                <label>
+                    Kullanici Adi
+                    <input type="text" name="username" required minlength="2" />
+                </label>
+                <label>
+                    Ogrenci No
+                    <input type="text" name="student_no" />
+                </label>
+                <label>
+                    E-posta
+                    <input type="email" name="email" />
+                </label>
+                <button class="button" type="submit">Devam Et</button>
+            </form>
+            <p id="login-message" class="muted"></p>
+        </section>
+    </main>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>

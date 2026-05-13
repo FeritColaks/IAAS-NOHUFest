@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ event_title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <main class="container">
+        <section class="card hero">
+            <div class="hero-copy">
+                <h1>{{ event_title }}</h1>
+                <p>Etkinlik oyunlarina sadece resmi QR kodu okutarak erisebilirsin. QR kod seni otomatik olarak o gunun oyununa yonlendirir.</p>
+                <div class="button-row">
+                    <a id="login-action" class="button" href="/login">Giris Yap</a>
+                    <a class="button button-secondary" href="/leaderboard">Tam Siralama</a>
+                </div>
+                <p id="welcome-text" class="muted hero-note">
+                    {% if scheduled_game_code %}
+                    Bugunun oyunu {{ scheduled_game_code }} olarak planlandi. Oyuna girmek icin etkinlik alanindaki QR kodu okutulmalidir.
+                    {% else %}
+                    Bugun icin planli bir oyun bulunmuyor. Lutfen etkinlik takvimindeki tarihte ilgili QR kodunu okut.
+                    {% endif %}
+                </p>
+            </div>
+            <div class="hero-logo-wrap">
+                <img class="hero-logo" src="/static/assets/tbtf-logo.png" alt="TBTF logosu" />
+            </div>
+        </section>
+
+        <section class="grid">
+            <article class="card">
+                <h2>QR Oyun Takvimi</h2>
+                <ul class="plain-list">
+                    <li><strong>13.05.2026</strong><div class="muted">Bahce Refleksi</div></li>
+                    <li><strong>14.05.2026</strong><div class="muted">Tohum Eslestirme</div></li>
+                    <li><strong>15.05.2026</strong><div class="muted">Ciftlik Quiz</div></li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>Tamamlanan Oyunlar</h2>
+                <ul id="completed-games-list" class="plain-list">
+                    <li class="muted">Giris yaptiktan sonra tamamladigin oyunlar burada listelenir.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>Ilk 10</h2>
+                <ol class="plain-list">
+                    {% for item in leaderboard %}
+                    <li>{{ item.username }} - {{ item.total_score }} puan</li>
+                    {% else %}
+                    <li>Henuz skor yok.</li>
+                    {% endfor %}
+                </ol>
+            </article>
+        </section>
+    </main>
+    <script src="/static/js/home.js"></script>
+</body>
+</html>

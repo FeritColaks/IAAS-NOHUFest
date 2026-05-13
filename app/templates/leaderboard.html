@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard - {{ event_title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <main class="container single-column">
+        <section class="card">
+            <h1>Genel Siralama</h1>
+            <ol class="leaderboard-list">
+                {% for item in leaderboard %}
+                <li>{{ item.username }} - {{ item.total_score }} puan</li>
+                {% else %}
+                <li>Henuz skor yok.</li>
+                {% endfor %}
+            </ol>
+            <a class="button" href="/">Ana Sayfa</a>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarım Tüccarı - Ticaret Paneli</title>
+  <style>
+    :root {
+      --bg-main: #0f3d2e;
+      --bg-panel: rgba(255, 255, 255, 0.1);
+      --text-main: #f4f6f5;
+      --text-soft: #dce6e2;
+      --accent: #f6c453;
+      --accent-strong: #f2a900;
+      --danger: #cf3f3f;
+      --line: rgba(255, 255, 255, 0.16);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(1200px 700px at 10% 10%, rgba(255, 255, 255, 0.12), transparent 45%),
+                  linear-gradient(135deg, var(--bg-main) 0%, #1d5638 60%, #386c45 100%);
+      transition: background 900ms ease, color 700ms ease;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .dashboard {
+      width: min(1200px, 100%);
+      min-height: 78vh;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 18px;
+      padding: 18px;
+      transition: background 700ms ease, border-color 700ms ease;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg-panel);
+      padding: 18px;
+      transition: all 700ms ease;
+    }
+
+    .mobile-tabs {
+      display: none;
+    }
+
+    .mobile-tab {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 8px;
+      cursor: pointer;
+      transition: background 220ms ease, border-color 220ms ease;
+    }
+
+    .mobile-tab.active {
+      background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+      border-color: rgba(0, 0, 0, 0.2);
+      color: #2f2507;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      letter-spacing: 0.4px;
+    }
+
+    .intro {
+      line-height: 1.55;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .generation {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .gen-tag {
+      display: inline-block;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.2);
+      margin-bottom: 8px;
+    }
+
+    .stars {
+      font-size: 1.3rem;
+      letter-spacing: 4px;
+      color: var(--accent);
+      min-height: 32px;
+    }
+
+    .quality-note {
+      margin-top: 8px;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    .center-panel {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      align-items: start;
+      gap: 14px;
+    }
+
+    .season {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-align: center;
+    }
+
+    .status-chip {
+      justify-self: center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .control-grid {
+      display: grid;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      letter-spacing: 0.3px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      outline: none;
+      transition: border-color 200ms ease, background 200ms ease;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--accent);
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .action-row {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 12px;
+      width: 100%;
+      cursor: pointer;
+      background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+      color: #2f2507;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      font-size: 0.98rem;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28), inset 0 -4px 10px rgba(0, 0, 0, 0.16);
+      transition: transform 180ms ease, filter 180ms ease, opacity 300ms ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .action-btn:active {
+      transform: translateY(1px);
+    }
+
+    .action-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .formula {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .catalog {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .catalog-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+
+    .money-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .balance {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 6px 0;
+      transition: color 450ms ease;
+    }
+
+    .cost {
+      color: #ffd6d6;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .log-title {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text-soft);
+    }
+
+    .log {
+      height: 350px;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.18);
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .log-item {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .log-item strong {
+      color: #ffffff;
+    }
+
+    .tutorial-overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: end center;
+      background: rgba(6, 12, 10, 0.72);
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms ease;
+      z-index: 30;
+    }
+
+    .tutorial-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tutorial-card {
+      width: min(520px, 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(20, 30, 26, 0.96);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
+      padding: 20px;
+    }
+
+    .tutorial-step {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .tutorial-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+
+    .tutorial-card p {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+
+    .tutorial-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tutorial-btn {
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .tutorial-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .tutorial-btn.primary {
+      border-color: rgba(0, 0, 0, 0.15);
+      background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+      color: #2f2507;
+    }
+
+    .tutorial-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .tutorial-highlight {
+      position: relative;
+      z-index: 31;
+      box-shadow: 0 0 0 4px rgba(246, 196, 83, 0.9), 0 0 0 9999px rgba(0, 0, 0, 0.18);
+      border-radius: 14px;
+      transition: box-shadow 200ms ease;
+    }
+
+    .tutorial-highlight .catalog-item,
+    .tutorial-highlight .log-item {
+      position: relative;
+      z-index: 1;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(10, 10, 10, 0.78);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 400ms ease;
+      padding: 20px;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .result-card {
+      width: min(680px, 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #202427;
+      color: #f0f3f1;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .result-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      color: #ffb9b9;
+    }
+
+    .result-card p {
+      margin: 0;
+      line-height: 1.7;
+      color: #d6dddd;
+    }
+
+    .result-signature {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    body.stage-0 {
+      --bg-main: #0f3d2e;
+      --bg-panel: rgba(255, 255, 255, 0.1);
+      --text-main: #f4f6f5;
+      --text-soft: #dce6e2;
+      --accent: #f6c453;
+      --accent-strong: #f2a900;
+      --line: rgba(255, 255, 255, 0.16);
+    }
+
+    body.stage-1 {
+      --bg-main: #415a27;
+      --bg-panel: rgba(255, 244, 190, 0.13);
+      --text-main: #f8f3df;
+      --text-soft: #f2e7c2;
+      --accent: #eeb845;
+      --accent-strong: #d79f2d;
+      --line: rgba(255, 248, 220, 0.2);
+    }
+
+    body.stage-2 {
+      --bg-main: #7e683d;
+      --bg-panel: rgba(244, 215, 166, 0.13);
+      --text-main: #f8f0de;
+      --text-soft: #ead7b5;
+      --accent: #dda445;
+      --accent-strong: #c58430;
+      --line: rgba(255, 220, 173, 0.2);
+    }
+
+    body.stage-3 {
+      --bg-main: #8f6b4b;
+      --bg-panel: rgba(213, 188, 164, 0.13);
+      --text-main: #efe4db;
+      --text-soft: #d7c8be;
+      --accent: #c77f37;
+      --accent-strong: #aa6321;
+      --line: rgba(222, 201, 186, 0.24);
+    }
+
+    body.stage-4 {
+      --bg-main: #6c5d57;
+      --bg-panel: rgba(181, 176, 172, 0.13);
+      --text-main: #e7e3e0;
+      --text-soft: #cbc7c4;
+      --accent: #b56a4d;
+      --accent-strong: #93493a;
+      --line: rgba(214, 210, 208, 0.18);
+    }
+
+    body.stage-5 {
+      --bg-main: #424242;
+      --bg-panel: rgba(140, 140, 140, 0.13);
+      --text-main: #d7d7d7;
+      --text-soft: #b8b8b8;
+      --accent: #9a9a9a;
+      --accent-strong: #757575;
+      --line: rgba(215, 215, 215, 0.15);
+    }
+
+    @media (max-width: 960px) {
+      body {
+        display: block;
+        min-height: 100dvh;
+        padding: 10px;
+        overflow: hidden;
+      }
+      .mobile-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .dashboard {
+        width: 100%;
+        height: calc(100dvh - 72px);
+        min-height: 0;
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 10px;
+      }
+      .panel {
+        height: 100%;
+        overflow: auto;
+        padding: 14px;
+      }
+      .panel.mobile-hidden {
+        display: none;
+      }
+      .control-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .log {
+        height: min(36vh, 250px);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .dashboard {
+        height: calc(100dvh - 78px);
+      }
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="stage-0">
+  <nav class="mobile-tabs" id="mobileTabs">
+    <button type="button" class="mobile-tab" data-panel="silo">Silo</button>
+    <button type="button" class="mobile-tab active" data-panel="trade">İşlem</button>
+    <button type="button" class="mobile-tab" data-panel="finance">Dekont</button>
+  </nav>
+  <main class="dashboard">
+    <section class="panel" id="siloPanel">
+      <h2>Silo</h2>
+      <p class="intro">Farklı tohum türlerinden seç, farklı tedarikçilerden alım yap, sezonu ilerlet ve hasadı farklı alıcılara sat. Her sezonda sabit 300₺ gider vardır ve jenerasyon arttıkça tohum verimi düşer.</p>
+      <div class="generation">
+        <div class="gen-tag" id="generationTag">Tohum Jenerasyonu: F1 · Ayçiçek</div>
+        <div class="stars" id="qualityStars">★★★★★</div>
+        <div class="quality-note" id="qualityNote">Kalite çok yüksek. Pazar fiyatı güçlü.</div>
+      </div>
+      <div class="catalog" id="seedCatalog"></div>
+      <div class="catalog" id="supplierCatalog"></div>
+      <div class="catalog" id="buyerCatalog"></div>
+    </section>
+
+    <section class="panel center-panel" id="tradePanel">
+      <div class="season" id="seasonInfo">Sezon: 1 / 8</div>
+      <div class="status-chip" id="phaseInfo">Aşama: Tohum Al ve Ek</div>
+      <div class="control-grid">
+        <div class="field">
+          <label for="seedSelect">Tohum Türü</label>
+          <select id="seedSelect"></select>
+        </div>
+        <div class="field">
+          <label for="supplierSelect">Alım Satıcısı</label>
+          <select id="supplierSelect"></select>
+        </div>
+        <div class="field">
+          <label for="amountInput">Ekim Miktarı</label>
+          <input id="amountInput" type="number" min="10" step="10" value="100">
+        </div>
+        <div class="field">
+          <label for="buyerSelect">Satış Alıcısı</label>
+          <select id="buyerSelect"></select>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="action-btn" id="buyPlantButton">1) TOHUM AL VE EK</button>
+        <button class="action-btn" id="growButton">2) SEZONU İLERLET</button>
+        <button class="action-btn" id="sellButton">3) HASADI SAT</button>
+      </div>
+      <div class="formula">Tur Akışı: <strong>Alım + Ekim → Sezon İlerletme → Satış</strong></div>
+    </section>
+
+    <section class="panel" id="financePanel">
+      <h2>Mali Dekont</h2>
+      <div class="money-box">
+        <div>Mevcut Bakiye</div>
+        <div class="balance" id="balanceDisplay">₺2.000,00</div>
+        <div class="cost">Sabit Gider (her sezon): -₺300,00</div>
+      </div>
+      <div class="log-title">Tur Logları</div>
+      <div class="log" id="logArea"></div>
+    </section>
+  </main>
+
+  <section class="tutorial-overlay show" id="tutorialOverlay" aria-live="polite">
+    <div class="tutorial-card">
+      <div class="tutorial-step" id="tutorialStepCounter">Adım 1 / 7</div>
+      <h3 id="tutorialTitle">Hasat Sepeti'ne Hoş Geldin</h3>
+      <p id="tutorialText">Bu kısa turda ekranın tüm önemli alanlarını tek tek tanıtacağım. Tur bitmeden oyuna başlayamazsın; son adımda sistemi açacağım.</p>
+      <div class="tutorial-actions">
+        <button type="button" class="tutorial-btn" id="tutorialSkipButton">Turu Geç</button>
+        <button type="button" class="tutorial-btn" id="tutorialBackButton">Geri</button>
+        <button type="button" class="tutorial-btn primary" id="tutorialNextButton">İleri</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay" id="endOverlay">
+    <div class="result-card">
+      <h3 id="resultTitle">Sezon Sonu</h3>
+      <p id="resultText"></p>
+      <div class="result-signature">Created By Ferit Colak</div>
+    </div>
+  </section>
+
+  <script>
+    const START_BALANCE = 3200;
+    const FIXED_COST = 300;
+    const MAX_TURN = 8;
+    const HOME_REDIRECT_DELAY_MS = 1800;
+
+    const seeds = {
+      aycicek: { label: "Ayçiçek", seedCost: 21, baseSell: 39, degeneration: 0.86 },
+      bugday: { label: "Buğday", seedCost: 15, baseSell: 27, degeneration: 0.9 },
+      misir: { label: "Mısır", seedCost: 18, baseSell: 33, degeneration: 0.88 },
+      maytohum: { label: "MayTohum", seedCost: 16, baseSell: 51, degeneration: 0.95, promoBoost: 1.22 }
+    };
+
+    const suppliers = {
+      kooperatif: { label: "Kooperatif", priceMult: 0.94, qualityBonus: 0.06 },
+      yerel: { label: "Yerel Bayi", priceMult: 1, qualityBonus: 0.09 },
+      premium: { label: "MayTohum", priceMult: 1.14, qualityBonus: 0.16 }
+    };
+
+    const buyers = {
+      hal: { label: "Şehir Hali", priceMult: 0.95, fee: 0 },
+      zincir: { label: "Market Zinciri", priceMult: 1.05, fee: 140 },
+      ihracat: { label: "İhracatçı", priceMult: 1.16, fee: 240 }
+    };
+
+    const weatherEvents = [
+      { name: "Yağış dengeli", yieldMult: 1.06, priceMult: 1.01 },
+      { name: "Sıcak dalgası", yieldMult: 0.9, priceMult: 1.05 },
+      { name: "Verimli sezon", yieldMult: 1.14, priceMult: 1.04 },
+      { name: "Mantar riski", yieldMult: 0.86, priceMult: 0.97 },
+      { name: "Normal sezon", yieldMult: 1, priceMult: 1 }
+    ];
+
+    let turn = 1;
+    let balance = START_BALANCE;
+    let phase = "buy";
+    let planted = null;
+    let harvest = null;
+    let playToken = null;
+    let scoreSubmitted = false;
+    let tutorialActive = true;
+    const generations = {
+      aycicek: 1,
+      bugday: 1,
+      misir: 1,
+      maytohum: 1
+    };
+
+    const balanceDisplay = document.getElementById("balanceDisplay");
+    const logArea = document.getElementById("logArea");
+    const buyPlantButton = document.getElementById("buyPlantButton");
+    const growButton = document.getElementById("growButton");
+    const sellButton = document.getElementById("sellButton");
+    const seasonInfo = document.getElementById("seasonInfo");
+    const phaseInfo = document.getElementById("phaseInfo");
+    const seedSelect = document.getElementById("seedSelect");
+    const supplierSelect = document.getElementById("supplierSelect");
+    const buyerSelect = document.getElementById("buyerSelect");
+    const amountInput = document.getElementById("amountInput");
+    const generationTag = document.getElementById("generationTag");
+    const qualityStars = document.getElementById("qualityStars");
+    const qualityNote = document.getElementById("qualityNote");
+    const endOverlay = document.getElementById("endOverlay");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+    const seedCatalog = document.getElementById("seedCatalog");
+    const supplierCatalog = document.getElementById("supplierCatalog");
+    const buyerCatalog = document.getElementById("buyerCatalog");
+    const mobileTabs = document.querySelectorAll(".mobile-tab");
+    const siloPanel = document.getElementById("siloPanel");
+    const tradePanel = document.getElementById("tradePanel");
+    const financePanel = document.getElementById("financePanel");
+    const tutorialOverlay = document.getElementById("tutorialOverlay");
+    const tutorialStepCounter = document.getElementById("tutorialStepCounter");
+    const tutorialTitle = document.getElementById("tutorialTitle");
+    const tutorialText = document.getElementById("tutorialText");
+    const tutorialSkipButton = document.getElementById("tutorialSkipButton");
+    const tutorialBackButton = document.getElementById("tutorialBackButton");
+    const tutorialNextButton = document.getElementById("tutorialNextButton");
+    let activeMobilePanel = "trade";
+    let tutorialStepIndex = 0;
+
+    const tutorialSteps = [
+      {
+        title: "Hasat Sepeti'ne Hoş Geldin",
+        text: "Bu oyunda tohum alır, sezonu ilerletir ve hasadı en doğru alıcıya satarak kasanı büyütürsün. Şimdi ekranı tek tek tanıyalım."
+      },
+      {
+        title: "Silo Paneli",
+        text: "Sol taraftaki Silo paneli; tohum türlerini, jenerasyon bilgisini ve tüm pazar özetini gösterir. Tur planını yaparken önce bu alanı okumalısın.",
+        target: () => siloPanel,
+        panel: "silo"
+      },
+      {
+        title: "Jenerasyon ve Kalite",
+        text: "Burada seçtiğin tohumun F jenerasyonu, yıldız kalitesi ve kısa kalite yorumu görünür. Aynı tohumu tekrar kullandıkça kalite düşer, bu da satış gelirini etkiler.",
+        target: () => document.querySelector(".generation"),
+        panel: "silo"
+      },
+      {
+        title: "İşlem Alanı",
+        text: "Orta panelde tur akışı yönetilir. Tohum türü, satıcı, ekim miktarı ve satış alıcısı seçimlerini bu bölümden yaparsın.",
+        target: () => tradePanel,
+        panel: "trade"
+      },
+      {
+        title: "Tur Butonları",
+        text: "Her tur sırayla bu üç butonu kullanırsın: önce tohum alıp ek, sonra sezonu ilerlet, en son hasadı sat. Sıra bozulursa oyun ilerlemez.",
+        target: () => document.querySelector(".action-row"),
+        panel: "trade"
+      },
+      {
+        title: "Mali Dekont",
+        text: "Sağ tarafta mevcut bakiye, sabit gider ve turun finansal etkileri görünür. Negatife düşersen oyun erken biter, bu yüzden kasa takibi kritik.",
+        target: () => financePanel,
+        panel: "finance"
+      },
+      {
+        title: "Tur Logları",
+        text: "Bu kayıt alanı her ekim, sezon ve satış kararını ayrıntılı biçimde yazar. Oyunun sonunda hangi kararın daha çok kazandırdığını buradan okuyabilirsin.",
+        target: () => logArea,
+        panel: "finance"
+      }
+    ];
+
+    function currency(value) {
+      return "₺" + value.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function logLine(html) {
+      const item = document.createElement("div");
+      item.className = "log-item";
+      item.innerHTML = html;
+      logArea.prepend(item);
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function pickRandom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function percent(value) {
+      return "%" + (value * 100).toFixed(0);
+    }
+
+    function redirectToHome(delay = HOME_REDIRECT_DELAY_MS) {
+      window.setTimeout(() => {
+        window.location.href = "/";
+      }, delay);
+    }
+
+    function populateSelects() {
+      Object.entries(seeds).forEach(([key, seed]) => {
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = seed.label;
+        seedSelect.appendChild(option);
+      });
+      Object.entries(suppliers).forEach(([key, supplier]) => {
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = supplier.label;
+        supplierSelect.appendChild(option);
+      });
+      Object.entries(buyers).forEach(([key, buyer]) => {
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = buyer.label;
+        buyerSelect.appendChild(option);
+      });
+    }
+
+    function renderCatalogs() {
+      seedCatalog.innerHTML = "<strong>Tohum Türleri</strong>";
+      Object.values(seeds).forEach((seed) => {
+        const row = document.createElement("div");
+        row.className = "catalog-item";
+        row.innerHTML = "<span>" + seed.label + "</span><span>Alım " + currency(seed.seedCost) + " · Satış tabanı " + currency(seed.baseSell) + "</span>";
+        seedCatalog.appendChild(row);
+      });
+
+      supplierCatalog.innerHTML = "<strong>Alım Satıcıları</strong>";
+      Object.values(suppliers).forEach((supplier) => {
+        const row = document.createElement("div");
+        row.className = "catalog-item";
+        row.innerHTML = "<span>" + supplier.label + "</span><span>Fiyat " + percent(supplier.priceMult) + " · Kalite +" + percent(supplier.qualityBonus) + "</span>";
+        supplierCatalog.appendChild(row);
+      });
+
+      buyerCatalog.innerHTML = "<strong>Satış Alıcıları</strong>";
+      Object.values(buyers).forEach((buyer) => {
+        const row = document.createElement("div");
+        row.className = "catalog-item";
+        row.innerHTML = "<span>" + buyer.label + "</span><span>Fiyat " + percent(buyer.priceMult) + " · Komisyon " + currency(buyer.fee) + "</span>";
+        buyerCatalog.appendChild(row);
+      });
+    }
+
+    function updateGeneration() {
+      const selectedSeedKey = seedSelect.value || "aycicek";
+      const selectedSeed = seeds[selectedSeedKey];
+      const generation = generations[selectedSeedKey];
+      const stars = Math.max(1, 6 - Math.min(generation, 5));
+      generationTag.textContent = "Tohum Jenerasyonu: F" + generation + " · " + selectedSeed.label;
+      qualityStars.textContent = "★".repeat(stars) + "☆".repeat(5 - stars);
+
+      if (selectedSeedKey === "maytohum") {
+        qualityNote.textContent = "MayTohum hibrit: en yüksek verim ve en güçlü kâr potansiyeli.";
+        return;
+      }
+      if (generation === 1) qualityNote.textContent = "Kalite çok yüksek. Pazar fiyatı güçlü.";
+      if (generation === 2) qualityNote.textContent = "Hibrit güç azaldı. Verimde düşüş başladı.";
+      if (generation === 3) qualityNote.textContent = "Genetik saflık bozuluyor. Risk artıyor.";
+      if (generation === 4) qualityNote.textContent = "Tohum yorgunluğu ciddi. Kâr marjı daralıyor.";
+      if (generation >= 5) qualityNote.textContent = "Kritik kalite kaybı. Verim baskısı yüksek.";
+    }
+
+    function updatePhaseButtons() {
+      if (tutorialActive) {
+        buyPlantButton.disabled = true;
+        growButton.disabled = true;
+        sellButton.disabled = true;
+        phaseInfo.textContent = "Aşama: Tutorial";
+        return;
+      }
+      buyPlantButton.disabled = phase !== "buy";
+      growButton.disabled = phase !== "grow";
+      sellButton.disabled = phase !== "sell";
+      if (phase === "buy") phaseInfo.textContent = "Aşama: Tohum Al ve Ek";
+      if (phase === "grow") phaseInfo.textContent = "Aşama: Sezonu İlerlet";
+      if (phase === "sell") phaseInfo.textContent = "Aşama: Hasadı Sat";
+      if (phase === "end") phaseInfo.textContent = "Aşama: Oyun Bitti";
+    }
+
+    function updateUI() {
+      balanceDisplay.textContent = currency(balance);
+      seasonInfo.textContent = "Sezon: " + Math.min(turn, MAX_TURN) + " / " + MAX_TURN;
+      const progress = clamp((turn - 1) / (MAX_TURN - 1), 0, 1);
+      const stage = Math.round(progress * 5);
+      document.body.className = "stage-" + stage;
+      tutorialOverlay.classList.toggle("show", tutorialActive);
+      seedSelect.disabled = tutorialActive;
+      supplierSelect.disabled = tutorialActive;
+      buyerSelect.disabled = tutorialActive;
+      amountInput.disabled = tutorialActive;
+      if (balance < 0) {
+        balanceDisplay.style.color = "#ff9b9b";
+      } else {
+        balanceDisplay.style.color = "";
+      }
+      updatePhaseButtons();
+      updateGeneration();
+      updateMobileLayout();
+    }
+
+    function updateMobileLayout() {
+      const isMobile = window.innerWidth <= 960;
+      if (!isMobile) {
+        siloPanel.classList.remove("mobile-hidden");
+        tradePanel.classList.remove("mobile-hidden");
+        financePanel.classList.remove("mobile-hidden");
+        return;
+      }
+      const panelMap = {
+        silo: siloPanel,
+        trade: tradePanel,
+        finance: financePanel
+      };
+      Object.entries(panelMap).forEach(([key, panel]) => {
+        panel.classList.toggle("mobile-hidden", key !== activeMobilePanel);
+      });
+      mobileTabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.panel === activeMobilePanel);
+      });
+    }
+
+    function clearTutorialHighlights() {
+      document.querySelectorAll(".tutorial-highlight").forEach((node) => {
+        node.classList.remove("tutorial-highlight");
+      });
+    }
+
+    function showTutorialStep(index) {
+      tutorialStepIndex = clamp(index, 0, tutorialSteps.length - 1);
+      const step = tutorialSteps[tutorialStepIndex];
+
+      if (step.panel) {
+        activeMobilePanel = step.panel;
+        updateMobileLayout();
+      }
+
+      clearTutorialHighlights();
+
+      const target = step.target ? step.target() : null;
+      if (target) {
+        target.classList.add("tutorial-highlight");
+        target.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+      }
+
+      tutorialStepCounter.textContent = "Adım " + (tutorialStepIndex + 1) + " / " + tutorialSteps.length;
+      tutorialTitle.textContent = step.title;
+      tutorialText.textContent = step.text;
+      tutorialBackButton.disabled = tutorialStepIndex === 0;
+      tutorialNextButton.textContent = tutorialStepIndex === tutorialSteps.length - 1 ? "Oyuna Başla" : "İleri";
+    }
+
+    async function fetchPlayToken() {
+      const sessionToken = localStorage.getItem("session_token");
+      if (!sessionToken) {
+        alert("Lütfen önce giriş yapın!");
+        window.location.href = "/";
+        return null;
+      }
+
+      try {
+        const response = await fetch("/api/games/QR4/start", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            session_token: sessionToken
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.allowed) {
+          alert("Oyun başlatılamadı: " + ((data && (data.detail || data.message)) || "Bilinmeyen hata"));
+          return null;
+        }
+
+        return data.play_token;
+      } catch (error) {
+        console.error("Error starting game:", error);
+        alert("Sunucu bağlantı hatası!");
+        return null;
+      }
+    }
+
+    async function submitScore(score) {
+      if (!playToken || scoreSubmitted) return;
+
+      const sessionToken = localStorage.getItem("session_token");
+      if (!sessionToken) return;
+
+      scoreSubmitted = true;
+
+      try {
+        const response = await fetch("/api/games/QR4/submit-score", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            session_token: sessionToken,
+            play_token: playToken,
+            score: Math.max(0, Math.round(score))
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          scoreSubmitted = false;
+          alert("Skor kaydedilemedi: " + ((data && (data.detail || data.message)) || "Bilinmeyen hata"));
+          return;
+        }
+
+        logLine(
+          "<strong>Oyun Sonu</strong><br>" +
+          "Skor sisteme kaydedildi.<br>" +
+          "Toplam skor: <strong>" + data.total_score + "</strong>"
+        );
+        redirectToHome();
+      } catch (error) {
+        scoreSubmitted = false;
+        console.error("Error submitting score:", error);
+        alert("Skor kaydedilirken sunucu hatası oluştu!");
+      }
+    }
+
+    async function completeTutorial() {
+      tutorialNextButton.disabled = true;
+      tutorialSkipButton.disabled = true;
+
+      const token = await fetchPlayToken();
+      if (!token) {
+        tutorialNextButton.disabled = false;
+        tutorialSkipButton.disabled = false;
+        return;
+      }
+
+      playToken = token;
+      tutorialActive = false;
+      clearTutorialHighlights();
+      tutorialOverlay.classList.remove("show");
+      updateUI();
+    }
+
+    function endGame() {
+      phase = "end";
+      updateUI();
+      if (balance >= START_BALANCE) {
+        resultTitle.textContent = "Sezon " + MAX_TURN + " Sonu · Büyük Başarı";
+        resultText.textContent = "Birden fazla tohum türünü ve doğru alım-satım ağını iyi yönettin. Çiftlik güçlenerek ayakta kaldı.";
+      } else if (balance > 0) {
+        resultTitle.textContent = "Sezon " + MAX_TURN + " Sonu · Çiftlik Ayakta";
+        resultText.textContent = "Zorlu dönemleri atlattın. Kâr dalgalansa da işletmeyi açık tutmayı başardın.";
+      } else {
+        resultTitle.textContent = "Sezon " + MAX_TURN + " Sonu · İşletme Kapandı";
+        resultText.textContent = "Nakit akışı sürdürülemedi ve çiftlik kapandı. Tohum kalitesi ile alım-satım dengesi kritik önem taşır.";
+      }
+      endOverlay.classList.add("show");
+      submitScore(balance);
+    }
+
+    function buyAndPlant() {
+      if (tutorialActive || phase !== "buy") return;
+      const seedKey = seedSelect.value;
+      const supplierKey = supplierSelect.value;
+      const units = Number(amountInput.value);
+      if (!seedKey || !supplierKey || !Number.isFinite(units) || units < 10) return;
+
+      const seed = seeds[seedKey];
+      const supplier = suppliers[supplierKey];
+      const unitCost = seed.seedCost * supplier.priceMult;
+      const totalCost = unitCost * units;
+
+      if (totalCost > balance) {
+        logLine("<strong>Sezon " + turn + "</strong><br>Alım başarısız. Kasa yetersiz: " + currency(totalCost));
+        return;
+      }
+
+      balance -= totalCost;
+      planted = {
+        seedKey,
+        supplierKey,
+        units,
+        generation: generations[seedKey]
+      };
+      phase = "grow";
+
+      logLine(
+        "<strong>Sezon " + turn + " · Ekim</strong><br>" +
+        "Tohum: " + seed.label + " (F" + planted.generation + ")<br>" +
+        "Satıcı: " + supplier.label + "<br>" +
+        "Miktar: " + units + " birim<br>" +
+        "Alım maliyeti: -" + currency(totalCost) + "<br>" +
+        "Kasa: <strong>" + currency(balance) + "</strong>"
+      );
+
+      updateUI();
+    }
+
+    function progressSeason() {
+      if (tutorialActive || phase !== "grow" || !planted) return;
+
+      balance -= FIXED_COST;
+      const weather = pickRandom(weatherEvents);
+      const seed = seeds[planted.seedKey];
+      const supplier = suppliers[planted.supplierKey];
+      const isMayTohum = planted.seedKey === "maytohum";
+      const qualityBoost = isMayTohum ? 0.14 : 0;
+      const qualityBase = clamp(Math.pow(seed.degeneration, planted.generation - 1) + supplier.qualityBonus + qualityBoost, 0.35, 1.35);
+      const mayHarvestBoost = isMayTohum ? 1.18 : 1;
+      const harvestUnits = Math.max(0, Math.floor(planted.units * (0.7 + qualityBase) * weather.yieldMult * mayHarvestBoost));
+      const marketPulse = 0.9 + Math.random() * 0.24;
+
+      harvest = {
+        seedKey: planted.seedKey,
+        units: harvestUnits,
+        quality: qualityBase,
+        marketPulse: marketPulse * weather.priceMult,
+        weatherName: weather.name
+      };
+
+      phase = "sell";
+
+      logLine(
+        "<strong>Sezon " + turn + " · Büyütme</strong><br>" +
+        "Hava: " + weather.name + "<br>" +
+        "Tohum etkisi: " + (isMayTohum ? "MayTohum verim bonusu aktif" : "Standart") + "<br>" +
+        "Kalite katsayısı: " + qualityBase.toFixed(2) + "<br>" +
+        "Hasat: " + harvestUnits + " birim<br>" +
+        "Sabit gider: -" + currency(FIXED_COST) + "<br>" +
+        "Kasa: <strong>" + currency(balance) + "</strong>"
+      );
+
+      if (balance <= 0) {
+        endGame();
+        return;
+      }
+
+      updateUI();
+    }
+
+    function sellHarvest() {
+      if (tutorialActive || phase !== "sell" || !harvest) return;
+      const buyerKey = buyerSelect.value;
+      if (!buyerKey) return;
+
+      const buyer = buyers[buyerKey];
+      const seed = seeds[harvest.seedKey];
+      const promoBoost = seed.promoBoost || 1;
+      const unitPrice = seed.baseSell * harvest.quality * harvest.marketPulse * buyer.priceMult * promoBoost;
+      const grossRevenue = unitPrice * harvest.units;
+      const netRevenue = grossRevenue - buyer.fee;
+      balance += netRevenue;
+
+      logLine(
+        "<strong>Sezon " + turn + " · Satış</strong><br>" +
+        "Alıcı: " + buyer.label + "<br>" +
+        "Birim fiyat: " + currency(unitPrice) + "<br>" +
+        "Brüt gelir: " + currency(grossRevenue) + "<br>" +
+        "Komisyon: -" + currency(buyer.fee) + "<br>" +
+        "Net satış: <strong>" + currency(netRevenue) + "</strong><br>" +
+        "Yeni kasa: <strong>" + currency(balance) + "</strong>"
+      );
+
+      generations[harvest.seedKey] += 1;
+      planted = null;
+      harvest = null;
+      turn += 1;
+
+      if (balance <= 0 || turn > MAX_TURN) {
+        endGame();
+        return;
+      }
+
+      phase = "buy";
+      updateUI();
+    }
+
+    buyPlantButton.addEventListener("click", buyAndPlant);
+    growButton.addEventListener("click", progressSeason);
+    sellButton.addEventListener("click", sellHarvest);
+    seedSelect.addEventListener("change", updateGeneration);
+    mobileTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeMobilePanel = tab.dataset.panel;
+        updateMobileLayout();
+      });
+    });
+    window.addEventListener("resize", updateMobileLayout);
+    tutorialBackButton.addEventListener("click", () => {
+      showTutorialStep(tutorialStepIndex - 1);
+    });
+    tutorialNextButton.addEventListener("click", async () => {
+      if (tutorialStepIndex === tutorialSteps.length - 1) {
+        await completeTutorial();
+        return;
+      }
+      showTutorialStep(tutorialStepIndex + 1);
+    });
+    tutorialSkipButton.addEventListener("click", completeTutorial);
+
+    logLine(
+      "<strong>Başlangıç</strong><br>" +
+      "Kasa: " + currency(START_BALANCE) + "<br>" +
+      "Sabit gider: -" + currency(FIXED_COST) + "<br>" +
+      "4 farklı tohum, 3 alım satıcısı ve 3 satış alıcısı aktif.<br>" +
+      "Aynı tohumu tekrarladıkça jenerasyon artar ve verim düşer."
+    );
+
+    populateSelects();
+    renderCatalogs();
+    updateUI();
+    showTutorialStep(0);
+  </script>
+
+</body>
+</html>
