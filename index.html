@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NohuFest Oyun Etkinligi</title>
+    <link rel="stylesheet" href="/app/static/css/style.css" />
+</head>
+<body>
+    <main class="container">
+        <section class="card hero">
+            <div class="hero-copy">
+                <h1>NohuFest Oyun Etkinligi</h1>
+                <p>Bu Netlify surumu tanitim ve yonlendirme amacli statik surumdur. Etkinlik oyunlari QR kod takvimi uzerinden planlanir.</p>
+                <div class="button-row">
+                    <a class="button" href="#deploy-note">Netlify Notu</a>
+                    <a class="button button-secondary" href="https://github.com/FeritColaks/IAAS-NOHUFest">GitHub Repo</a>
+                </div>
+                <p id="deploy-note" class="muted hero-note">Tam oyun sistemi FastAPI backend ile calisir. Netlify surumunde 404 hatasi yerine acilis sayfasi yayinlanir.</p>
+            </div>
+            <div class="hero-logo-wrap">
+                <img class="hero-logo" src="/app/static/assets/tbtf-logo.png" alt="TBTF logosu" />
+            </div>
+        </section>
+
+        <section class="grid">
+            <article class="card">
+                <h2>QR Oyun Takvimi</h2>
+                <ul class="plain-list">
+                    <li><strong>13.05.2026</strong><div class="muted">Bahce Refleksi</div></li>
+                    <li><strong>14.05.2026</strong><div class="muted">Tohum Eslestirme</div></li>
+                    <li><strong>15.05.2026</strong><div class="muted">Ciftlik Quiz</div></li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>Netlify Bilgisi</h2>
+                <ul class="plain-list">
+                    <li>Bu repoda Netlify icin statik acilis sayfasi bulunur.</li>
+                    <li>Python backend gerektiren tam oyun akislarinin ayri sunucuda calismasi gerekir.</li>
+                    <li>Bu surum 404 gorunumu yerine yayinlanabilir bir ana sayfa saglar.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>Durum</h2>
+                <ul class="plain-list">
+                    <li>Statik acilis sayfasi hazir</li>
+                    <li>Logo ve takvim guncel</li>
+                    <li>Netlify route yonlendirmesi etkin</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
